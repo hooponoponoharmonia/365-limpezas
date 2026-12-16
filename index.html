@@ -3,328 +3,647 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>365 Limpezas · Ho'oponopono Harmonia</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Ho'oponopono Harmonia</title>
+<meta name="theme-color" content="#1a1033">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#181233">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --noite:#181233;
-    --veu:#241B4A;
-    --veu-claro:#2E2460;
-    --aurora:#E4B268;
-    --nevoa:#B4A9DC;
-    --luz:#F4EFE6;
-    --paz:#8FC3AD;
-    --linha:rgba(228,178,104,.28);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    font-family:'Karla',sans-serif;
-    background:radial-gradient(120% 90% at 50% -10%, var(--veu-claro) 0%, var(--veu) 38%, var(--noite) 100%) fixed;
-    color:var(--luz);
-    min-height:100vh;
-    line-height:1.65;
-  }
-  .tela{max-width:640px;margin:0 auto;padding:2.2rem 1.4rem 4rem}
-  .oculto{display:none!important}
+:root{
+  --bg:#1a1033; --bg2:#241845; --card:#2c1d52; --card2:#35235f;
+  --gold:#e4b268; --gold-soft:#f0cf9a; --gold-dim:#8a6c3e;
+  --text:#f3ecff; --text-dim:#b4a9dc; --line:rgba(228,178,104,.22);
+  --ok:#4ec08a;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  background:radial-gradient(ellipse at 50% 0%, #3a2470 0%, var(--bg) 55%, #140c28 100%);
+  background-attachment:fixed;
+  color:var(--text); font-family:'DM Sans',system-ui,sans-serif; font-weight:300;
+  line-height:1.65; min-height:100vh; min-height:100dvh;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.serif{font-family:'Cormorant Garamond',serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.2}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit;font-size:16px}
+.hide{display:none !important}
 
-  .marca{
-    text-align:center;
-    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
-    color:var(--aurora);font-weight:600;
-  }
-  .marca span{display:block;letter-spacing:.2em;color:var(--nevoa);font-weight:400;margin-top:.35rem;font-size:.68rem;text-transform:none}
+/* botoes */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:15px 20px;border-radius:999px;font-weight:500;letter-spacing:.01em;
+  background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#3a2408;
+  transition:transform .12s, filter .2s;
+}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-ghost{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px 20px;border-radius:999px;border:1px solid var(--line);color:var(--gold-soft);
+  font-weight:400;
+}
+.link{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px;font-size:.92rem}
 
-  /* ---------- LOGIN ---------- */
-  #login{display:flex;flex-direction:column;justify-content:center;min-height:88vh}
-  .login-caixa{margin-top:3rem}
-  .login-caixa h1{
-    font-family:'Cormorant Garamond',serif;font-weight:500;
-    font-size:2rem;text-align:center;line-height:1.25;margin-bottom:2.2rem;
-  }
-  label{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--nevoa);margin:1.1rem 0 .4rem}
-  input{
-    width:100%;padding:.85rem 1rem;border-radius:10px;
-    border:1px solid rgba(180,169,220,.35);
-    background:rgba(24,18,51,.55);color:var(--luz);
-    font-family:'Karla',sans-serif;font-size:1rem;
-  }
-  input:focus{outline:2px solid var(--aurora);outline-offset:1px;border-color:transparent}
-  button{
-    width:100%;margin-top:1.8rem;padding:.95rem;
-    border:none;border-radius:999px;cursor:pointer;
-    background:var(--aurora);color:var(--noite);
-    font-family:'Karla',sans-serif;font-weight:600;font-size:1rem;letter-spacing:.04em;
-  }
-  button:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
-  button:disabled{opacity:.6;cursor:wait}
-  .erro{margin-top:1rem;text-align:center;font-size:.9rem;color:#F0A9A0;min-height:1.3em}
-  .aviso-login{margin-top:2.2rem;text-align:center;font-size:.82rem;color:var(--nevoa)}
-  .link-recuperar{
-    background:none;border:none;width:auto;display:block;margin:1.4rem auto 0;
-    color:var(--nevoa);text-decoration:underline;font-size:.85rem;padding:.2rem;cursor:pointer;
-  }
-  .msg-ok{margin-top:1rem;text-align:center;font-size:.9rem;color:var(--paz);min-height:1.3em}
+/* topo */
+.topbar{display:flex;align-items:center;gap:12px;padding:18px 0 6px;min-height:60px}
+.topbar .ttl{flex:1;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold-soft)}
+.iconbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--gold-soft);font-size:1.2rem}
 
-  /* ---------- APP ---------- */
-  header.dia-header{text-align:center;margin-bottom:2.4rem}
-  .data{margin-top:1.6rem;font-size:.9rem;color:var(--nevoa)}
-  .eyebrow{
-    margin-top:.5rem;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--aurora);
-  }
-  .chip-area{
-    display:inline-block;margin-top:1.1rem;padding:.35rem 1rem;
-    border:1px solid var(--linha);border-radius:999px;
-    font-size:.8rem;letter-spacing:.06em;color:var(--luz);
-  }
-  h2.tema{
-    font-family:'Cormorant Garamond',serif;font-weight:500;
-    font-size:clamp(1.9rem,6.5vw,2.6rem);line-height:1.2;
-    text-align:center;margin:1.4rem 0 1.8rem;
-  }
-  .explicacao{font-size:1.04rem;font-weight:300;color:var(--luz)}
-  .rotulo-sec{
-    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
-    color:var(--aurora);text-align:center;margin:2.4rem 0 .9rem;
-  }
-  .ritual .rotulo-sec{margin-top:0}
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:40px 24px;max-width:460px;margin:0 auto}
+.flor{width:96px;height:96px;margin:0 auto 14px;display:block}
+.brandname{text-align:center;font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-style:italic;color:var(--gold-soft);line-height:1.1}
+.rule{width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:16px auto}
+.tagline{text-align:center;color:var(--text-dim);font-size:.98rem;margin-bottom:30px}
+.field{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:12px}
+.field input{flex:1;background:none;border:none;color:var(--text);outline:none}
+.field input::placeholder{color:#8d82b4}
+.field .ico{color:var(--gold-dim);font-size:1rem;width:18px;text-align:center}
+.nota{display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:var(--text-dim);font-size:.82rem;line-height:1.5}
+.aviso{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:.88rem;text-align:center}
+.aviso.erro{background:rgba(190,70,70,.16);border:1px solid rgba(220,120,120,.35);color:#ffc9c9}
+.aviso.ok{background:rgba(78,192,138,.12);border:1px solid rgba(78,192,138,.35);color:#b6f0d3}
 
-  .ritual{
-    margin:2.6rem 0;padding:2rem 1.4rem;
-    border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);
-    text-align:center;
-  }
-  .ritual p.convite{font-size:.98rem;color:var(--nevoa);margin-bottom:1.8rem}
-  .litania{list-style:none}
-  .litania li{
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(1.7rem,7vw,2.3rem);font-weight:500;line-height:1.55;
-    opacity:0;transform:translateY(8px);
-    animation:surgir 1.4s ease forwards;
-  }
-  .litania li:nth-child(1){animation-delay:.4s}
-  .litania li:nth-child(2){animation-delay:1.5s}
-  .litania li:nth-child(3){animation-delay:2.6s}
-  .litania li:nth-child(4){animation-delay:3.7s;color:var(--aurora)}
-  @keyframes surgir{to{opacity:1;transform:none}}
-  .ritual p.nota{margin-top:1.6rem;font-size:.82rem;color:var(--nevoa)}
+/* jornadas */
+.hero-mark{text-align:center;padding:14px 0 2px}
+.hero-mark img{width:52px;height:52px}
+.hero-mark .nm{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-soft);line-height:1.15;margin-top:2px}
+.page-title{text-align:center;font-size:2rem;color:var(--text);margin-top:16px}
+.page-sub{text-align:center;color:var(--text-dim);font-size:.95rem;margin:6px 0 24px}
 
-  .validacao{
-    margin-top:2.4rem;padding:1.6rem 1.5rem;
-    border:1px solid rgba(143,195,173,.4);border-radius:14px;
-    background:rgba(143,195,173,.07);
-    text-align:center;
-  }
-  .validacao .rotulo{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paz);margin-bottom:.9rem}
-  .validacao p.frase{
-    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
-    font-size:1.35rem;line-height:1.5;color:var(--luz);
-  }
+.jcard{display:flex;gap:14px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
+.jcard .capa{width:104px;height:104px;border-radius:14px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#5b2f86,#2a1550);border:1px solid var(--line);padding:6px}
+.jcard .capa .big{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);line-height:1}
+.jcard .capa .small{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold-soft);line-height:1.1}
+.jcard .info{flex:1;min-width:0}
+.jcard h3{font-size:1.25rem;color:var(--text);margin-bottom:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:400}
+.tag.on{background:rgba(78,192,138,.16);color:#8fe0b7;border:1px solid rgba(78,192,138,.4)}
+.tag.off{background:rgba(255,255,255,.07);color:var(--text-dim);border:1px solid rgba(255,255,255,.14)}
+.jcard p{color:var(--text-dim);font-size:.9rem;margin:9px 0}
+.bar{height:7px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:99px;transition:width .4s}
+.barlbl{font-size:.8rem;color:var(--text-dim);text-align:right}
+.jcard .acao{margin-top:12px}
 
-  footer{margin-top:3.2rem;text-align:center}
-  .sair{
-    background:none;border:1px solid rgba(180,169,220,.35);color:var(--nevoa);
-    width:auto;padding:.5rem 1.4rem;font-size:.82rem;margin-top:0;
-  }
-  .carregando{text-align:center;color:var(--nevoa);padding:4rem 0}
+/* dia */
+.diahero{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(170deg,#4a2a80,#2a1550);padding:26px 22px;text-align:center;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);border-radius:999px;padding:7px 16px;color:var(--gold-soft);font-size:.9rem}
+.diahero h2{font-size:2rem;margin:14px 0 6px}
+.diahero .area{color:var(--gold-soft);font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-style:italic}
+.flordiv{display:flex;align-items:center;gap:12px;margin:18px 0}
+.flordiv:before,.flordiv:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.flordiv span{color:var(--gold);font-size:.9rem}
+.sec{margin:26px 0}
+.sec .lbl{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px}
+.sec p{color:var(--text);font-size:1.02rem;line-height:1.8}
+.pratica{background:rgba(0,0,0,.2);border-left:2px solid var(--gold-dim);border-radius:0 14px 14px 0;padding:16px 18px}
+.frases{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gold-soft);line-height:1.9;text-align:center;margin:18px 0}
+.novo{background:rgba(228,178,104,.08);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--gold-soft);line-height:1.6}
 
-  @media (prefers-reduced-motion: reduce){
-    .litania li{animation:none;opacity:1;transform:none}
-  }
+/* lista de dias */
+.dialist{margin-top:18px}
+.diaitem{display:flex;align-items:center;gap:13px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.06);width:100%;text-align:left}
+.diaitem .mark{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;color:transparent}
+.diaitem.done .mark{background:var(--ok);border-color:var(--ok);color:#06301d}
+.diaitem .nm{flex:1;font-size:.98rem;color:var(--text)}
+.diaitem.done .nm{color:var(--text-dim)}
+.diaitem .seta{color:var(--gold-dim)}
+.subtitulo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold-soft);margin:30px 0 4px}
+.stats{display:flex;gap:10px;margin:18px 0}
+.stat{flex:1;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:400}
+.stat span{font-size:.76rem;color:var(--text-dim);line-height:1.3;display:block}
+
+/* perfil */
+.plinha{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.plinha .k{color:var(--text-dim);font-size:.9rem}
+.plinha .v{color:var(--text)}
+
+/* nav */
+nav{
+  position:fixed;left:0;right:0;bottom:0;display:flex;
+  background:rgba(26,16,51,.93);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50;
+}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-dim);font-size:.72rem;padding:4px 0}
+nav button.on{color:var(--gold)}
+nav svg{width:22px;height:22px}
+
+.carregando{text-align:center;padding:70px 20px;color:var(--text-dim)}
+.spin{width:26px;height:26px;border:2px solid rgba(228,178,104,.25);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:g .8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.vazio{text-align:center;color:var(--text-dim);padding:40px 10px;font-size:.95rem}
+.disclaimer{color:var(--text-dim);opacity:.6;font-size:.72rem;text-align:center;line-height:1.5;padding:30px 6px 10px}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<section id="login" class="tela oculto">
-  <div class="marca">Ho'oponopono Harmonia<span>365 limpezas · uma por dia</span></div>
-  <div class="login-caixa">
-    <h1>A limpeza de hoje<br>espera por você</h1>
-    <label for="email">E-mail</label>
-    <input id="email" type="email" autocomplete="email" inputmode="email">
-    <label for="senha">Senha</label>
-    <input id="senha" type="password" autocomplete="current-password">
-    <button id="btn-entrar">Entrar</button>
-    <button class="link-recuperar" id="btn-recuperar" type="button">Primeiro acesso ou esqueceu a senha?</button>
-    <p class="erro" id="erro-login"></p>
-    <p class="msg-ok" id="ok-login"></p>
-    <p class="aviso-login">Seu acesso é criado na assinatura do programa.<br>A senha chega no seu e-mail de boas-vindas.</p>
-  </div>
-</section>
+<!-- ============ LOGIN ============ -->
+<section id="tela-login" class="login hide">
+  <svg class="flor" viewBox="0 0 100 100" fill="none">
+    <g stroke="#e4b268" stroke-width="1.6" fill="rgba(228,178,104,.1)">
+      <ellipse cx="50" cy="26" rx="13" ry="22"/>
+      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(72 50 50)"/>
+      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(144 50 50)"/>
+      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(216 50 50)"/>
+      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(288 50 50)"/>
+    </g>
+    <circle cx="50" cy="50" r="6" fill="#e4b268" opacity=".85"/>
+  </svg>
+  <div class="brandname">Ho'oponopono<br>Harmonia</div>
+  <div class="rule"></div>
+  <p class="tagline">Uma limpeza por dia, do seu jeito, no seu tempo.</p>
 
-<!-- NOVA SENHA -->
-<section id="novasenha" class="tela oculto">
-  <div class="marca">Ho'oponopono Harmonia<span>365 limpezas · uma por dia</span></div>
-  <div class="login-caixa">
-    <h1>Defina a sua senha<br>de acesso</h1>
-    <label for="senha-nova">Nova senha</label>
-    <input id="senha-nova" type="password" autocomplete="new-password">
-    <button id="btn-salvar-senha">Salvar e entrar</button>
-    <p class="erro" id="erro-senha"></p>
-  </div>
-</section>
-
-<!-- APP -->
-<section id="app" class="tela oculto">
-  <header class="dia-header">
-    <div class="marca">Ho'oponopono Harmonia</div>
-    <p class="data" id="data-hoje"></p>
-    <p class="eyebrow" id="eyebrow"></p>
-    <span class="chip-area" id="chip-area"></span>
-  </header>
-
-  <div id="conteudo" class="oculto">
-    <h2 class="tema" id="tema"></h2>
-    <p class="rotulo-sec">A memória</p>
-    <p class="explicacao" id="explicacao"></p>
-
-    <div class="ritual">
-      <p class="rotulo-sec">A prática</p>
-      <p class="convite" id="convite"></p>
-      <ul class="litania" aria-label="As quatro palavras do ho'oponopono">
-        <li>Sinto muito.</li>
-        <li>Me perdoe.</li>
-        <li>Te amo.</li>
-        <li>Sou grato(a).</li>
-      </ul>
+  <form id="form-login" autocomplete="on">
+    <div class="field">
+      <span class="ico">&#9993;</span>
+      <input id="in-email" type="email" inputmode="email" autocomplete="username" placeholder="E-mail" required>
     </div>
-
-    <div class="validacao">
-      <p class="rotulo">O novo</p>
-      <p class="frase" id="frase"></p>
+    <div class="field">
+      <span class="ico">&#128274;</span>
+      <input id="in-senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+      <button type="button" id="ver-senha" class="ico" aria-label="Mostrar senha">&#128065;</button>
     </div>
+    <button class="btn" id="btn-entrar" type="submit">Entrar</button>
+  </form>
+
+  <div style="text-align:center;margin-top:18px">
+    <button class="link" id="btn-reset">Primeiro acesso ou esqueceu a senha?</button>
   </div>
 
-  <p class="carregando" id="carregando">Preparando a limpeza de hoje…</p>
+  <div id="login-aviso"></div>
 
-  <footer>
-    <button class="sair" id="btn-sair">Sair</button>
-  </footer>
+  <div class="nota">
+    <span style="color:var(--gold-dim)">&#9432;</span>
+    <span>O acesso é criado automaticamente após a confirmação da sua compra, e chega no e-mail usado na compra.</span>
+  </div>
 </section>
+
+<!-- ============ NOVA SENHA ============ -->
+<section id="tela-senha" class="login hide">
+  <div class="brandname" style="font-size:1.9rem">Criar nova senha</div>
+  <div class="rule"></div>
+  <p class="tagline">Escolha uma senha com pelo menos 8 caracteres.</p>
+  <form id="form-senha">
+    <div class="field">
+      <span class="ico">&#128274;</span>
+      <input id="in-nova" type="password" autocomplete="new-password" placeholder="Nova senha" minlength="8" required>
+    </div>
+    <button class="btn" type="submit">Salvar e entrar</button>
+  </form>
+  <div id="senha-aviso"></div>
+</section>
+
+<!-- ============ APP ============ -->
+<main id="app" class="hide">
+  <div class="wrap" id="conteudo"></div>
+  <nav id="nav">
+    <button data-aba="jornadas" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Jornadas
+    </button>
+    <button data-aba="perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      Perfil
+    </button>
+  </nav>
+</main>
 
 <script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const supabase = createClient(
-  "https://chqbfwsllestvsifttps.supabase.co",
-  "sb_publishable_7cpboJAJaZqsRbOCHRrP3A_bEPXSBt3"
-);
+const SUPABASE_URL = 'https://chqbfwsllestvsifttps.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_7cpboJAJaZqsRbOCHRrP3A_bEPXSBt3';
+const CHECKOUT_365 = 'https://pay.hotmart.com/';   // trocar pelo link de checkout do 365
 
-const $ = (id) => document.getElementById(id);
-const mostrar = (id) => { ["login","app","novasenha"].forEach((t) => $(t).classList.add("oculto")); $(id).classList.remove("oculto"); };
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function diaDoAno() {
-  const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
-  const acumulado = [0,31,59,90,120,151,181,212,243,273,304,334];
-  const m = agora.getMonth(), d = agora.getDate();
-  if (m === 1 && d === 29) return { dia: 59, data: agora }; // 29/02 repete a limpeza do dia 59
-  return { dia: acumulado[m] + d, data: agora };
+const el = s => document.querySelector(s);
+const conteudo = el('#conteudo');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const paragrafos = t => String(t ?? '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+
+const estado = { acessos:{}, aba:'jornadas', limpeza:null, praticas:null, progresso:new Set() };
+
+/* ---------- dia do ano em Sao Paulo, 29/02 cai no dia 59 ---------- */
+function diaDoAno(){
+  const f = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+  const [a,m,d] = f.format(new Date()).split('-').map(Number);
+  const bissexto = (a%4===0 && a%100!==0) || a%400===0;
+  const acum = [0,31,59,90,120,151,181,212,243,273,304,334];
+  let n = acum[m-1] + d;
+  if (bissexto && m > 2) n -= 1;
+  if (bissexto && m === 2 && d === 29) n = 59;
+  return Math.min(Math.max(n,1),365);
 }
 
-function formatarData(data) {
-  const txt = data.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  return txt.charAt(0).toUpperCase() + txt.slice(1);
+/* ---------- avisos ---------- */
+function aviso(alvo, texto, tipo='erro'){
+  el(alvo).innerHTML = texto ? `<div class="aviso ${tipo}">${esc(texto)}</div>` : '';
+}
+function traduzErro(m){
+  if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/Email not confirmed/i.test(m)) return 'Esta conta ainda não foi confirmada.';
+  if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Aguarde um minuto e tente de novo.';
+  return m;
 }
 
-async function carregarLimpeza() {
-  mostrar("app");
-  const { dia, data } = diaDoAno();
-  $("data-hoje").textContent = formatarData(data);
+/* ---------- autenticação ---------- */
+el('#ver-senha').onclick = () => {
+  const i = el('#in-senha');
+  i.type = i.type === 'password' ? 'text' : 'password';
+};
 
-  const { data: limpeza, error } = await supabase.from("limpezas").select("*").eq("dia", dia).single();
-
-  if (error || !limpeza) {
-    $("carregando").textContent = "Não foi possível carregar a limpeza de hoje. Verifique sua conexão e recarregue a página.";
-    return;
-  }
-
-  $("eyebrow").textContent = "Dia " + limpeza.dia + " de 365 · " + limpeza.ciclo;
-  $("chip-area").textContent = limpeza.area;
-  $("tema").textContent = limpeza.tema;
-  $("explicacao").textContent = limpeza.explicacao;
-
-  $("convite").textContent = limpeza.orientacao;
-
-  $("frase").textContent = "\u201C" + limpeza.frase_validacao + "\u201D";
-
-  $("carregando").classList.add("oculto");
-  $("conteudo").classList.remove("oculto");
-}
-
-async function entrar() {
-  const btn = $("btn-entrar");
-  $("erro-login").textContent = "";
-  btn.disabled = true;
-  const { error } = await supabase.auth.signInWithPassword({
-    email: $("email").value.trim(),
-    password: $("senha").value
+el('#form-login').onsubmit = async e => {
+  e.preventDefault();
+  const b = el('#btn-entrar'); b.disabled = true; b.textContent = 'Entrando...';
+  aviso('#login-aviso','');
+  const { error } = await sb.auth.signInWithPassword({
+    email: el('#in-email').value.trim(),
+    password: el('#in-senha').value
   });
-  btn.disabled = false;
-  if (error) {
-    $("erro-login").textContent = "E-mail ou senha incorretos. Confira os dados e tente de novo.";
-    return;
-  }
-  carregarLimpeza();
-}
+  b.disabled = false; b.textContent = 'Entrar';
+  if (error) aviso('#login-aviso', traduzErro(error.message));
+};
 
-$("btn-entrar").addEventListener("click", entrar);
-$("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
-$("btn-sair").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  mostrar("login");
+el('#btn-reset').onclick = async () => {
+  const email = el('#in-email').value.trim();
+  if (!email) return aviso('#login-aviso','Escreva seu e-mail acima e toque de novo.');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  aviso('#login-aviso',
+    error ? traduzErro(error.message) : 'Enviamos um link para ' + email + '. Verifique também o spam.',
+    error ? 'erro' : 'ok');
+};
+
+el('#form-senha').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.updateUser({ password: el('#in-nova').value });
+  if (error) return aviso('#senha-aviso', traduzErro(error.message));
+  el('#tela-senha').classList.add('hide');
+  iniciar();
+};
+
+/* ---------- navegação ---------- */
+document.querySelectorAll('#nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+    estado.aba = b.dataset.aba;
+    estado.aba === 'perfil' ? verPerfil() : verJornadas();
+  };
 });
 
-$("btn-recuperar").addEventListener("click", async () => {
-  const email = $("email").value.trim();
-  $("erro-login").textContent = "";
-  $("ok-login").textContent = "";
-  if (!email) {
-    $("erro-login").textContent = "Digite seu e-mail no campo acima e toque aqui de novo.";
-    return;
-  }
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
+function mostrarNav(v){ el('#nav').classList.toggle('hide', !v); }
+function carregando(txt='Carregando...'){
+  conteudo.innerHTML = `<div class="carregando"><div class="spin"></div>${esc(txt)}</div>`;
+}
+
+/* ---------- dados ---------- */
+async function carregarAcessos(){
+  const { data } = await sb.from('acessos').select('produto, ativo, expira_em');
+  estado.acessos = {};
+  (data || []).forEach(a => {
+    const dentroDoPrazo = !a.expira_em || new Date(a.expira_em) > new Date();
+    estado.acessos[a.produto] = { ativo: a.ativo && dentroDoPrazo, expira_em: a.expira_em };
   });
-  if (error) {
-    $("erro-login").textContent = "Não foi possível enviar agora. Tente novamente em alguns minutos.";
-    return;
-  }
-  $("ok-login").textContent = "Pronto! Enviamos um link para o seu e-mail. Abra-o para definir a sua senha.";
-});
-
-$("btn-salvar-senha").addEventListener("click", async () => {
-  const nova = $("senha-nova").value;
-  $("erro-senha").textContent = "";
-  if (nova.length < 8) {
-    $("erro-senha").textContent = "Use uma senha com pelo menos 8 caracteres.";
-    return;
-  }
-  const { error } = await supabase.auth.updateUser({ password: nova });
-  if (error) {
-    $("erro-senha").textContent = "Não foi possível salvar. Abra novamente o link do e-mail e tente de novo.";
-    return;
-  }
-  history.replaceState(null, "", window.location.pathname);
-  carregarLimpeza();
-});
-
-supabase.auth.onAuthStateChange((evento) => {
-  if (evento === "PASSWORD_RECOVERY") { mostrar("novasenha"); }
-});
-
-const ehRecuperacao = window.location.hash.includes("type=recovery");
-if (!ehRecuperacao) {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (session) { carregarLimpeza(); } else { mostrar("login"); }
 }
+const tem = p => !!(estado.acessos[p] && estado.acessos[p].ativo);
+const dataBR = s => s ? new Date(s).toLocaleDateString('pt-BR') : null;
+
+/* ---------- tela: jornadas ---------- */
+async function verJornadas(){
+  mostrarNav(true);
+  carregando();
+
+  if (tem('21dias') && !estado.praticas) await carregarPraticas();
+
+  // Assinante só do 365 cai direto na limpeza do dia, sem toque a mais.
+  // Quem tem só o 21 Dias vê a lista, porque é lá que o 365 aparece como convite.
+  if (tem('365') && !tem('21dias') && !estado.forcarLista) return verDia365();
+
+  const feitos = estado.progresso.size;
+  const total = estado.praticas ? estado.praticas.length : 27;
+  const pct = total ? Math.round(feitos / total * 100) : 0;
+
+  conteudo.innerHTML = `
+    <div class="hero-mark">
+      <svg class="flor" style="width:46px;height:46px;margin-bottom:0" viewBox="0 0 100 100">
+        <g stroke="#e4b268" stroke-width="2" fill="rgba(228,178,104,.12)">
+          <ellipse cx="50" cy="26" rx="13" ry="22"/>
+          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(72 50 50)"/>
+          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(144 50 50)"/>
+          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(216 50 50)"/>
+          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(288 50 50)"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#e4b268" opacity=".85"/>
+      </svg>
+      <div class="nm">Ho'oponopono<br>Harmonia</div>
+    </div>
+    <h1 class="page-title">Minhas Jornadas</h1>
+    <p class="page-sub">Acompanhe suas práticas e continue a sua transformação.</p>
+
+    ${tem('21dias') ? `
+      <div class="jcard">
+        <div class="capa"><span class="big">21</span><span class="small">Dias de<br>Prosperidade</span></div>
+        <div class="info">
+          <h3>21 Dias de Prosperidade</h3>
+          <span class="tag on">&#10003; Acesso liberado</span>
+          <p>${total} práticas (21 dias + 6 limpezas especiais)</p>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="barlbl">${pct}% concluído</div>
+          <div class="acao"><button class="btn" id="ir21">Continuar jornada</button></div>
+        </div>
+      </div>` : ''}
+
+    ${tem('365') ? `
+      <div class="jcard">
+        <div class="capa"><span class="big">365</span><span class="small">Limpezas</span></div>
+        <div class="info">
+          <h3>365 Limpezas</h3>
+          <span class="tag on">&#10003; Assinatura ativa</span>
+          <p>Uma prática por dia, durante todo o ano, em 13 áreas da vida.</p>
+          <div class="acao"><button class="btn" id="ir365">Ver a limpeza de hoje</button></div>
+        </div>
+      </div>` : `
+      <div class="jcard">
+        <div class="capa"><span class="big">365</span><span class="small">Limpezas</span></div>
+        <div class="info">
+          <h3>365 Limpezas</h3>
+          <span class="tag off">&#128274; Disponível para assinatura</span>
+          <p>Uma prática por dia, durante todo o ano, em 13 áreas da vida.</p>
+          <div class="acao"><button class="btn-ghost" id="conhecer365">Conhecer o programa</button></div>
+        </div>
+      </div>`}
+
+    ${(!tem('365') && !tem('21dias')) ? `<div class="vazio">Sua compra ainda está sendo confirmada. Assim que ela for aprovada, o acesso aparece aqui.</div>` : ''}
+  `;
+
+  const i21 = el('#ir21'); if (i21) i21.onclick = verPrograma21;
+  const i365 = el('#ir365'); if (i365) i365.onclick = verDia365;
+  const c365 = el('#conhecer365'); if (c365) c365.onclick = () => window.open(CHECKOUT_365,'_blank');
+}
+
+/* ---------- tela: limpeza do dia (365) ---------- */
+async function verDia365(){
+  mostrarNav(true);
+  carregando('Abrindo a limpeza de hoje...');
+  const dia = diaDoAno();
+
+  const { data, error } = await sb.from('limpezas').select('*').eq('dia', dia).maybeSingle();
+  if (error || !data){
+    conteudo.innerHTML = `<div class="vazio">Não conseguimos abrir a limpeza de hoje. Tente novamente em instantes.</div>`;
+    return;
+  }
+  estado.limpeza = data;
+
+  const voltar = (tem('21dias')) ? `<button class="iconbtn" id="volta">&#8592;</button>` : `<span style="width:40px"></span>`;
+
+  conteudo.innerHTML = `
+    <div class="topbar">${voltar}<div class="ttl">365 Limpezas</div><span style="width:40px"></span></div>
+    <div class="diahero">
+      <span class="chip">&#128197; Dia ${dia}</span>
+      <h2>${esc(data.tema || data.foco || '')}</h2>
+      <div class="area">${esc(data.area || '')}</div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#9733; A memória</div>
+      ${paragrafos(data.explicacao)}
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10047; A prática</div>
+      <div class="pratica">
+        ${paragrafos(data.orientacao)}
+        <div class="frases">Sinto muito.<br>Me perdoe.<br>Eu te amo.<br>Sou grato(a).</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10022; O novo</div>
+      <div class="novo">${esc(data.frase_validacao || '')}</div>
+    </div>
+
+    <div class="flordiv"><span>&#10047;</span></div>
+    <p style="text-align:center;color:var(--text-dim);font-size:.88rem">Amanhã, uma nova limpeza aparece aqui.</p>
+    <div class="disclaimer">Prática de autoconhecimento e desenvolvimento pessoal. Não substitui acompanhamento médico ou psicológico.</div>
+  `;
+  const v = el('#volta'); if (v) v.onclick = () => { estado.forcarLista = true; verJornadas(); };
+
+  // registro silencioso, sem nada visível para o assinante
+  sb.from('aberturas_365').insert({ user_id: estado.userId, dia }).then(()=>{}, ()=>{});
+}
+
+/* ---------- dados do 21 dias ---------- */
+async function carregarPraticas(){
+  const { data: p } = await sb.from('praticas_21').select('*').order('tipo').order('ordem');
+  estado.praticas = p || [];
+  const { data: g } = await sb.from('progresso_21').select('pratica_id');
+  estado.progresso = new Set((g || []).map(x => x.pratica_id));
+}
+
+/* ---------- tela: programa 21 dias ---------- */
+async function verPrograma21(){
+  mostrarNav(true);
+  carregando();
+  if (!estado.praticas) await carregarPraticas();
+
+  const dias = estado.praticas.filter(p => p.tipo === 'dia');
+  const extras = estado.praticas.filter(p => p.tipo === 'extra');
+
+  if (!dias.length){
+    conteudo.innerHTML = `<div class="topbar"><div class="ttl">21 Dias de Prosperidade</div></div>
+      <div class="vazio">O conteúdo deste programa está sendo preparado.</div>`;
+    return;
+  }
+
+  const feitos = estado.praticas.filter(p => estado.progresso.has(p.id)).length;
+  const pct = Math.round(feitos / estado.praticas.length * 100);
+  const proximo = dias.find(d => !estado.progresso.has(d.id)) || dias[dias.length-1];
+
+  const voltar = tem('365') ? `<button class="iconbtn" id="volta">&#8592;</button>` : `<span style="width:40px"></span>`;
+
+  conteudo.innerHTML = `
+    <div class="topbar">${voltar}<div class="ttl">21 Dias de Prosperidade</div><span style="width:40px"></span></div>
+    <div class="diahero">
+      <h2>21 Dias de Prosperidade</h2>
+      <div class="area">Ho'oponopono Harmonia</div>
+      <p style="color:var(--text-dim);font-size:.93rem;margin-top:12px">
+        Um programa para limpar a sua relação com o dinheiro, um dia de cada vez.
+      </p>
+    </div>
+
+    <div class="sec" style="margin-top:20px">
+      <div class="lbl">&#9733; Antes de começar</div>
+      <p style="font-size:.95rem;color:var(--text-dim)">Dificuldade com dinheiro tem causas reais fora de você: salário, juros, desemprego, doença. Este programa trata da parte de dentro, que é a sua relação com o dinheiro, e ela pesa mais do que parece. Mas ele não substitui decisão prática nem orientação profissional.</p>
+      <p style="font-size:.95rem;color:var(--text-dim);margin-top:10px">Respeite o seu ritmo. Você não precisa reviver nada doloroso nem forçar lembrança para a prática valer. Se alguma memória doer mais do que você quer sentir hoje, pare e volte outro dia. Parar também é cuidado.</p>
+      <p style="font-size:.95rem;color:var(--text-dim);margin-top:10px">Reserve de 10 a 20 minutos por dia, de preferência pela manhã. O dia 21, de encerramento, pede cerca de 25.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>21</b><span>dias de prática</span></div>
+      <div class="stat"><b>3</b><span>partes por dia</span></div>
+      <div class="stat"><b>${extras.length}</b><span>limpezas extras</span></div>
+    </div>
+
+    <button class="btn" id="continuar">&#9654; ${estado.progresso.has(proximo.id) ? 'Rever o Dia ' + proximo.ordem : 'Continuar no Dia ' + proximo.ordem}</button>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 6px">
+      <span style="color:var(--text-dim);font-size:.9rem">Progresso da jornada</span>
+      <span style="color:var(--gold)">${pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+
+    <div class="dialist">
+      ${dias.map(d => `
+        <button class="diaitem ${estado.progresso.has(d.id)?'done':''}" data-id="${d.id}">
+          <span class="mark">&#10003;</span>
+          <span class="nm">Dia ${d.ordem} &middot; ${esc(d.titulo)}</span>
+          <span class="seta">&#8250;</span>
+        </button>`).join('')}
+    </div>
+
+    ${extras.length ? `
+      <h3 class="subtitulo">Limpezas extras</h3>
+      <p style="color:var(--text-dim);font-size:.88rem">Fora da contagem dos 21 dias. Faça quando o assunto for seu.</p>
+      <div class="dialist">
+        ${extras.map(d => `
+          <button class="diaitem ${estado.progresso.has(d.id)?'done':''}" data-id="${d.id}">
+            <span class="mark">&#10003;</span>
+            <span class="nm">${esc(d.titulo)}</span>
+            <span class="seta">&#8250;</span>
+          </button>`).join('')}
+      </div>` : ''}
+
+    <div class="disclaimer">Prática de autoconhecimento e desenvolvimento pessoal. Não substitui acompanhamento médico ou psicológico.</div>
+  `;
+
+  el('#continuar').onclick = () => verPratica21(proximo.id);
+  document.querySelectorAll('.diaitem').forEach(b => b.onclick = () => verPratica21(b.dataset.id));
+  const v = el('#volta'); if (v) v.onclick = () => { estado.forcarLista = true; verJornadas(); };
+}
+
+/* ---------- tela: uma prática do 21 dias ---------- */
+function verPratica21(id){
+  const p = estado.praticas.find(x => x.id === id);
+  if (!p) return verPrograma21();
+  mostrarNav(true);
+  const feito = estado.progresso.has(p.id);
+
+  conteudo.innerHTML = `
+    <div class="topbar">
+      <button class="iconbtn" id="volta">&#8592;</button>
+      <div class="ttl">${p.tipo === 'dia' ? 'Dia ' + p.ordem : 'Limpeza extra'}</div>
+      <span style="width:40px"></span>
+    </div>
+
+    <div class="diahero">
+      ${p.tipo === 'dia' ? `<span class="chip">&#128197; Dia ${p.ordem}</span>` : `<span class="chip">&#10047; Extra</span>`}
+      <h2>${esc(p.titulo)}</h2>
+      ${p.etapa ? `<div class="area">${esc(p.etapa)}</div>` : ''}
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#9733; A memória</div>
+      ${paragrafos(p.memoria)}
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10047; A prática</div>
+      <div class="pratica">
+        ${paragrafos(p.pratica)}
+        <div class="frases">Sinto muito.<br>Me perdoe.<br>Eu te amo.<br>Sou grato(a).</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10022; O novo</div>
+      <div class="novo">${esc(p.novo)}</div>
+    </div>
+
+    <button class="${feito ? 'btn-ghost' : 'btn'}" id="marcar">
+      ${feito ? '&#10003; Concluído, tocar para desmarcar' : '&#10003; Marcar como concluído'}
+    </button>
+
+    <div class="disclaimer">Prática de autoconhecimento e desenvolvimento pessoal. Não substitui acompanhamento médico ou psicológico.</div>
+  `;
+
+  el('#volta').onclick = verPrograma21;
+  el('#marcar').onclick = async () => {
+    const b = el('#marcar'); b.disabled = true;
+    if (estado.progresso.has(p.id)){
+      await sb.from('progresso_21').delete().eq('pratica_id', p.id).eq('user_id', estado.userId);
+      estado.progresso.delete(p.id);
+    } else {
+      await sb.from('progresso_21').insert({ user_id: estado.userId, pratica_id: p.id });
+      estado.progresso.add(p.id);
+    }
+    verPrograma21();
+  };
+}
+
+/* ---------- tela: perfil ---------- */
+function verPerfil(){
+  mostrarNav(true);
+  const lista = [];
+  if (tem('21dias')){
+    const ate = dataBR(estado.acessos['21dias'].expira_em);
+    lista.push('21 Dias de Prosperidade' + (ate ? ' (acesso até ' + ate + ')' : ''));
+  }
+  if (tem('365')) lista.push('365 Limpezas (assinatura ativa)');
+
+  conteudo.innerHTML = `
+    <div class="topbar"><div class="ttl">Perfil</div></div>
+    <div class="plinha"><span class="k">E-mail</span><span class="v">${esc(estado.email)}</span></div>
+    <div class="plinha"><span class="k">Seus programas</span><span class="v">${lista.length ? esc(lista.join(', ')) : 'nenhum ativo'}</span></div>
+    <div style="margin-top:28px"><button class="btn-ghost" id="trocar">Trocar minha senha</button></div>
+    <div style="margin-top:12px"><button class="btn-ghost" id="sair">Sair</button></div>
+    <div id="perfil-aviso"></div>
+    <div class="disclaimer">Ho'oponopono Harmonia &middot; app.hooponoponoharmonia.com.br</div>
+  `;
+
+  el('#trocar').onclick = async () => {
+    const { error } = await sb.auth.resetPasswordForEmail(estado.email, { redirectTo: location.origin + location.pathname });
+    aviso('#perfil-aviso', error ? traduzErro(error.message) : 'Enviamos um link para ' + estado.email + '.', error ? 'erro' : 'ok');
+  };
+  el('#sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+}
+
+/* ---------- entrada ---------- */
+async function iniciar(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if (!session){
+    el('#app').classList.add('hide');
+    el('#tela-login').classList.remove('hide');
+    return;
+  }
+  estado.userId = session.user.id;
+  estado.email = session.user.email;
+  el('#tela-login').classList.add('hide');
+  el('#tela-senha').classList.add('hide');
+  el('#app').classList.remove('hide');
+  carregando();
+  await carregarAcessos();
+  estado.forcarLista = false;
+  verJornadas();
+}
+
+sb.auth.onAuthStateChange((evento) => {
+  if (evento === 'PASSWORD_RECOVERY'){
+    el('#tela-login').classList.add('hide');
+    el('#app').classList.add('hide');
+    el('#tela-senha').classList.remove('hide');
+    return;
+  }
+  if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') iniciar();
+});
+
+iniciar();
 </script>
 </body>
 </html>
