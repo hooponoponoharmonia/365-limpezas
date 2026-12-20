@@ -835,7 +835,43 @@ sb.auth.onAuthStateChange((evento) => {
   if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') iniciar();
 });
 
-iniciar();
+/* ---------- link de acesso vindo do e-mail ----------
+   O link aponta para este domínio, não para o supabase.co, para o
+   remetente e o endereço baterem e o e-mail não parecer golpe.
+   Aqui trocamos o token por uma sessão.                                */
+async function abrirPorToken(){
+  const q = new URLSearchParams(location.search);
+  const token_hash = q.get('token_hash');
+  const type = q.get('type');
+  if (!token_hash || !type) return false;
+
+  // Tira o token da barra de endereço antes de qualquer coisa.
+  history.replaceState(null, '', location.pathname);
+
+  el('#tela-login').classList.add('hide');
+  el('#app').classList.add('hide');
+  el('#tela-senha').classList.remove('hide');
+  aviso('#senha-aviso', 'Confirmando o seu acesso...', 'ok');
+
+  const { error } = await sb.auth.verifyOtp({ token_hash, type });
+
+  if (error){
+    el('#tela-senha').classList.add('hide');
+    el('#tela-login').classList.remove('hide');
+    aviso('#login-aviso',
+      'Esse link expirou ou já foi usado. Toque em "Primeiro acesso ou esqueceu a senha?" para receber outro.',
+      'erro');
+    return true;
+  }
+
+  aviso('#senha-aviso', '');
+  return true;
+}
+
+(async () => {
+  if (await abrirPorToken()) return;
+  iniciar();
+})();
 </script>
 </body>
 </html>
