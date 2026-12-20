@@ -221,6 +221,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = 'https://chqbfwsllestvsifttps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7cpboJAJaZqsRbOCHRrP3A_bEPXSBt3';
 const CHECKOUT_365 = 'https://pay.hotmart.com/E108935576P';   // plano mensal do 365
+const CHECKOUT_21  = 'https://pay.hotmart.com/C109074779H';   // 21 Dias de Prosperidade
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -358,7 +359,16 @@ async function verJornadas(){
           <div class="barlbl">${pct}% concluído</div>
           <div class="acao"><button class="btn" id="ir21">Continuar jornada</button></div>
         </div>
-      </div>` : ''}
+      </div>` : `
+      <div class="jcard">
+        <div class="capa"><span class="big">21</span><span class="small">Dias de<br>Prosperidade</span></div>
+        <div class="info">
+          <h3>21 Dias de Prosperidade</h3>
+          <span class="tag off">&#128274; Disponível separadamente</span>
+          <p>Três semanas sobre a sua relação com o dinheiro, mais 6 limpezas especiais.</p>
+          <div class="acao"><button class="btn-ghost" id="conhecer21">Conhecer o programa</button></div>
+        </div>
+      </div>`}
 
     ${tem('365') ? `
       <div class="jcard">
@@ -386,6 +396,7 @@ async function verJornadas(){
   const i21 = el('#ir21'); if (i21) i21.onclick = verPrograma21;
   const i365 = el('#ir365'); if (i365) i365.onclick = verDia365;
   const c365 = el('#conhecer365'); if (c365) c365.onclick = () => window.open(CHECKOUT_365,'_blank');
+  const c21  = el('#conhecer21');  if (c21)  c21.onclick  = () => window.open(CHECKOUT_21,'_blank');
 }
 
 /* ---------- tela: limpeza do dia (365) ---------- */
