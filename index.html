@@ -54,16 +54,33 @@ input{font-family:inherit;font-size:16px}
 .iconbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--gold-soft);font-size:1.2rem}
 
 /* login */
-.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:40px 24px;max-width:460px;margin:0 auto}
+.login{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:44px 26px;overflow:hidden}
+.login:before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:url('login-fundo.webp') center/cover no-repeat;
+}
+/* a foto fica visivel, mas o texto manda */
+.login:after{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg,rgba(20,11,42,.72) 0%,rgba(20,11,42,.80) 45%,rgba(20,11,42,.92) 100%);
+}
+.login > *{position:relative;z-index:1;width:100%;max-width:420px;margin-left:auto;margin-right:auto}
+.login .frases{
+  max-width:420px;margin:30px auto 0;padding-top:22px;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.08rem;color:var(--gold-soft);line-height:1.6;
+  border-top:1px solid rgba(228,178,104,.22);
+}
 .flor{width:96px;height:96px;margin:0 auto 14px;display:block}
 .brandname{text-align:center;font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-style:italic;color:var(--gold-soft);line-height:1.1}
 .rule{width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:16px auto}
-.tagline{text-align:center;color:var(--text-dim);font-size:.98rem;margin-bottom:30px}
-.field{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:12px}
+.tagline{text-align:center;color:#ded5f5;font-size:1rem;margin-bottom:30px}
+.field{display:flex;align-items:center;gap:12px;background:rgba(14,8,30,.55);border:1px solid rgba(228,178,104,.45);border-radius:999px;padding:15px 20px;margin-bottom:13px;backdrop-filter:blur(2px)}
+.field:focus-within{border-color:var(--gold)}
 .field input{flex:1;background:none;border:none;color:var(--text);outline:none}
-.field input::placeholder{color:#8d82b4}
-.field .ico{color:var(--gold-dim);font-size:1rem;width:18px;text-align:center}
-.nota{display:flex;gap:10px;align-items:flex-start;margin-top:18px;color:var(--text-dim);font-size:.82rem;line-height:1.5}
+.field input::placeholder{color:#a79cc9}
+.field .ico{color:var(--gold);font-size:1.02rem;width:18px;text-align:center;background:none;border:none;cursor:pointer}
+.nota{display:flex;gap:10px;align-items:flex-start;margin-top:20px;color:#c3b9e2;font-size:.85rem;line-height:1.55}
 .aviso{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:.88rem;text-align:center}
 .aviso.erro{background:rgba(190,70,70,.16);border:1px solid rgba(220,120,120,.35);color:#ffc9c9}
 .aviso.ok{background:rgba(78,192,138,.12);border:1px solid rgba(78,192,138,.35);color:#b6f0d3}
@@ -76,7 +93,8 @@ input{font-family:inherit;font-size:16px}
 .page-sub{text-align:center;color:var(--text-dim);font-size:.95rem;margin:6px 0 24px}
 
 .jcard{display:flex;gap:14px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px}
-.jcard .capa{width:104px;height:104px;border-radius:14px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#5b2f86,#2a1550);border:1px solid var(--line);padding:6px}
+.jcard .capa{width:104px;height:104px;border-radius:14px;flex-shrink:0;overflow:hidden;background:linear-gradient(160deg,#5b2f86,#2a1550);border:1px solid var(--line)}
+.jcard .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .jcard .capa .big{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);line-height:1}
 .jcard .capa .small{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold-soft);line-height:1.1}
 .jcard .info{flex:1;min-width:0}
@@ -146,15 +164,31 @@ nav svg{width:22px;height:22px}
 
 <!-- ============ LOGIN ============ -->
 <section id="tela-login" class="login hide">
-  <svg class="flor" viewBox="0 0 100 100" fill="none">
-    <g stroke="#e4b268" stroke-width="1.6" fill="rgba(228,178,104,.1)">
-      <ellipse cx="50" cy="26" rx="13" ry="22"/>
-      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(72 50 50)"/>
-      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(144 50 50)"/>
-      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(216 50 50)"/>
-      <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(288 50 50)"/>
+  <svg class="flor" viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <linearGradient id="gp" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#ffcf72"/><stop offset="22%" stop-color="#fdd89a"/>
+      <stop offset="52%" stop-color="#f6c8c6"/><stop offset="100%" stop-color="#cba6ec"/>
+    </linearGradient>
+    <radialGradient id="gm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6dd"/><stop offset="45%" stop-color="#ffcb63"/>
+      <stop offset="100%" stop-color="#f0a84a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gb" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#gb)">
+    <g fill="url(#gp)" stroke="#e4b268" stroke-width=".9" stroke-linejoin="round">
+    <g><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g>
+    <g transform="rotate(72 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g>
+    <g transform="rotate(144 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g>
+    <g transform="rotate(216 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g>
+    <g transform="rotate(288 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g>
     </g>
-    <circle cx="50" cy="50" r="6" fill="#e4b268" opacity=".85"/>
+    <circle cx="50" cy="50" r="11" fill="url(#gm)"/>
+  </g>
   </svg>
   <div class="brandname">Ho'oponopono<br>Harmonia</div>
   <div class="rule"></div>
@@ -180,9 +214,11 @@ nav svg{width:22px;height:22px}
   <div id="login-aviso"></div>
 
   <div class="nota">
-    <span style="color:var(--gold-dim)">&#9432;</span>
+    <span style="color:var(--gold)">&#9432;</span>
     <span>O acesso é criado automaticamente após a confirmação da sua compra, e chega no e-mail usado na compra.</span>
   </div>
+
+  <div class="frases">Sinto muito. Me perdoe.<br>Eu te amo. Sou grato(a).</div>
 </section>
 
 <!-- ============ NOVA SENHA ============ -->
@@ -221,7 +257,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = 'https://chqbfwsllestvsifttps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7cpboJAJaZqsRbOCHRrP3A_bEPXSBt3';
 const CHECKOUT_365 = 'https://pay.hotmart.com/E108935576P';   // plano mensal do 365
-const CHECKOUT_21  = 'https://pay.hotmart.com/C109074779H';   // 21 Dias de Prosperidade
+const CHECKOUT_21  = 'https://pay.hotmart.com/C109074779H';   // Dinheiro em Harmonia
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -322,6 +358,7 @@ async function verJornadas(){
   carregando();
 
   if (tem('21dias') && !estado.praticas) await carregarPraticas();
+  if (tem('3dias') && !estado.praticas3) await carregarPraticas3();
 
   // Assinante só do 365 cai direto na limpeza do dia, sem toque a mais.
   // Quem tem só o 21 Dias vê a lista, porque é lá que o 365 aparece como convite.
@@ -333,26 +370,30 @@ async function verJornadas(){
 
   conteudo.innerHTML = `
     <div class="hero-mark">
-      <svg class="flor" style="width:46px;height:46px;margin-bottom:0" viewBox="0 0 100 100">
-        <g stroke="#e4b268" stroke-width="2" fill="rgba(228,178,104,.12)">
-          <ellipse cx="50" cy="26" rx="13" ry="22"/>
-          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(72 50 50)"/>
-          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(144 50 50)"/>
-          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(216 50 50)"/>
-          <ellipse cx="50" cy="26" rx="13" ry="22" transform="rotate(288 50 50)"/>
-        </g>
-        <circle cx="50" cy="50" r="6" fill="#e4b268" opacity=".85"/>
-      </svg>
+      <svg class="flor" style="width:46px;height:46px;margin-bottom:0" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jp" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#ffcf72"/><stop offset="22%" stop-color="#fdd89a"/><stop offset="52%" stop-color="#f6c8c6"/><stop offset="100%" stop-color="#cba6ec"/></linearGradient><radialGradient id="jm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff6dd"/><stop offset="45%" stop-color="#ffcb63"/><stop offset="100%" stop-color="#f0a84a" stop-opacity="0"/></radialGradient></defs><g fill="url(#jp)" stroke="#e4b268" stroke-width=".9" stroke-linejoin="round"><g><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g><g transform="rotate(72 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g><g transform="rotate(144 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g><g transform="rotate(216 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g><g transform="rotate(288 50 50)"><path d="M50 56 C 41 47 34 33 36 21 C 38 10 49 5 57 10 C 65 16 64 33 59 44 C 56 50 53 54 50 56 Z"/></g></g><circle cx="50" cy="50" r="11" fill="url(#jm)"/></svg>
       <div class="nm">Ho'oponopono<br>Harmonia</div>
     </div>
     <h1 class="page-title">Minhas Jornadas</h1>
     <p class="page-sub">Acompanhe suas práticas e continue a sua transformação.</p>
 
+    ${tem('3dias') ? `
+      <div class="jcard">
+        <div class="capa"><img src="c-3dias.webp" alt="" width="320" height="320"></div>
+        <div class="info">
+          <h3>3 Dias de Limpeza</h3>
+          <span class="tag on">&#10003; Acesso liberado</span>
+          <p>Três práticas completas, em três áreas diferentes da vida.</p>
+          <div class="bar"><i style="width:${estado.praticas3 && estado.praticas3.length ? Math.round(estado.progresso3.size / estado.praticas3.length * 100) : 0}%"></i></div>
+          <div class="barlbl">${estado.praticas3 && estado.praticas3.length ? Math.round(estado.progresso3.size / estado.praticas3.length * 100) : 0}% concluído</div>
+          <div class="acao"><button class="btn" id="ir3">Abrir</button></div>
+        </div>
+      </div>` : ''}
+
     ${tem('21dias') ? `
       <div class="jcard">
-        <div class="capa"><span class="big">21</span><span class="small">Dias de<br>Prosperidade</span></div>
+        <div class="capa"><img src="c-21dias.webp" alt="" width="320" height="320"></div>
         <div class="info">
-          <h3>21 Dias de Prosperidade</h3>
+          <h3>Dinheiro em Harmonia</h3>
           <span class="tag on">&#10003; Acesso liberado</span>
           <p>${total} práticas (21 dias + 6 limpezas especiais)</p>
           <div class="bar"><i style="width:${pct}%"></i></div>
@@ -361,18 +402,18 @@ async function verJornadas(){
         </div>
       </div>` : `
       <div class="jcard">
-        <div class="capa"><span class="big">21</span><span class="small">Dias de<br>Prosperidade</span></div>
+        <div class="capa"><img src="c-21dias.webp" alt="" width="320" height="320"></div>
         <div class="info">
-          <h3>21 Dias de Prosperidade</h3>
+          <h3>Dinheiro em Harmonia</h3>
           <span class="tag off">&#128274; Disponível separadamente</span>
-          <p>Três semanas sobre a sua relação com o dinheiro, mais 6 limpezas especiais.</p>
+          <p>21 dias para uma nova relação com o dinheiro, mais 6 limpezas especiais.</p>
           <div class="acao"><button class="btn-ghost" id="conhecer21">Conhecer o programa</button></div>
         </div>
       </div>`}
 
     ${tem('365') ? `
       <div class="jcard">
-        <div class="capa"><span class="big">365</span><span class="small">Limpezas</span></div>
+        <div class="capa"><img src="c-365.webp" alt="" width="320" height="320"></div>
         <div class="info">
           <h3>365 Limpezas</h3>
           <span class="tag on">&#10003; Assinatura ativa</span>
@@ -381,7 +422,7 @@ async function verJornadas(){
         </div>
       </div>` : `
       <div class="jcard">
-        <div class="capa"><span class="big">365</span><span class="small">Limpezas</span></div>
+        <div class="capa"><img src="c-365.webp" alt="" width="320" height="320"></div>
         <div class="info">
           <h3>365 Limpezas</h3>
           <span class="tag off">&#128274; Disponível para assinatura</span>
@@ -390,9 +431,10 @@ async function verJornadas(){
         </div>
       </div>`}
 
-    ${(!tem('365') && !tem('21dias')) ? `<div class="vazio">Sua compra ainda está sendo confirmada. Assim que ela for aprovada, o acesso aparece aqui.</div>` : ''}
+    ${(!tem('365') && !tem('21dias') && !tem('3dias')) ? `<div class="vazio">Sua compra ainda está sendo confirmada. Assim que ela for aprovada, o acesso aparece aqui.</div>` : ''}
   `;
 
+  const i3  = el('#ir3');  if (i3)  i3.onclick  = verPrograma3;
   const i21 = el('#ir21'); if (i21) i21.onclick = verPrograma21;
   const i365 = el('#ir365'); if (i365) i365.onclick = verDia365;
   const c365 = el('#conhecer365'); if (c365) c365.onclick = () => window.open(CHECKOUT_365,'_blank');
@@ -458,6 +500,13 @@ async function carregarPraticas(){
   estado.progresso = new Set((g || []).map(x => x.pratica_id));
 }
 
+async function carregarPraticas3(){
+  const { data: p } = await sb.from('praticas_3').select('*').order('ordem');
+  estado.praticas3 = p || [];
+  const { data: g } = await sb.from('progresso_3').select('pratica_id');
+  estado.progresso3 = new Set((g || []).map(x => x.pratica_id));
+}
+
 /* ---------- tela: programa 21 dias ---------- */
 async function verPrograma21(){
   mostrarNav(true);
@@ -468,7 +517,7 @@ async function verPrograma21(){
   const extras = estado.praticas.filter(p => p.tipo === 'extra');
 
   if (!dias.length){
-    conteudo.innerHTML = `<div class="topbar"><div class="ttl">21 Dias de Prosperidade</div></div>
+    conteudo.innerHTML = `<div class="topbar"><div class="ttl">Dinheiro em Harmonia</div></div>
       <div class="vazio">O conteúdo deste programa está sendo preparado.</div>`;
     return;
   }
@@ -480,12 +529,12 @@ async function verPrograma21(){
   const voltar = tem('365') ? `<button class="iconbtn" id="volta">&#8592;</button>` : `<span style="width:40px"></span>`;
 
   conteudo.innerHTML = `
-    <div class="topbar">${voltar}<div class="ttl">21 Dias de Prosperidade</div><span style="width:40px"></span></div>
+    <div class="topbar">${voltar}<div class="ttl">Dinheiro em Harmonia</div><span style="width:40px"></span></div>
     <div class="diahero">
-      <h2>21 Dias de Prosperidade</h2>
-      <div class="area">Ho'oponopono Harmonia</div>
+      <h2>Dinheiro em Harmonia</h2>
+      <div class="area">Uma jornada de 21 dias</div>
       <p style="color:var(--text-dim);font-size:.93rem;margin-top:12px">
-        Um programa para limpar a sua relação com o dinheiro, um dia de cada vez.
+        21 dias para uma nova relação com o dinheiro, um dia de cada vez.
       </p>
     </div>
 
@@ -598,13 +647,145 @@ function verPratica21(id){
   };
 }
 
+/* ---------- tela: programa gratuito ---------- */
+async function verPrograma3(){
+  mostrarNav(true);
+  carregando();
+  if (!estado.praticas3) await carregarPraticas3();
+
+  const dias = estado.praticas3;
+  if (!dias.length){
+    conteudo.innerHTML = `<div class="topbar"><div class="ttl">3 Dias de Limpeza</div></div>
+      <div class="vazio">O conteúdo deste programa está sendo preparado.</div>`;
+    return;
+  }
+
+  const feitos = dias.filter(d => estado.progresso3.has(d.id)).length;
+  const pct = Math.round(feitos / dias.length * 100);
+  const proximo = dias.find(d => !estado.progresso3.has(d.id)) || dias[dias.length-1];
+  const completou = feitos === dias.length;
+
+  const voltar = (tem('365') || tem('21dias'))
+    ? `<button class="iconbtn" id="volta">&#8592;</button>`
+    : `<span style="width:40px"></span>`;
+
+  conteudo.innerHTML = `
+    <div class="topbar">${voltar}<div class="ttl">3 Dias de Limpeza</div><span style="width:40px"></span></div>
+    <div class="diahero">
+      <h2>3 Dias de Limpeza</h2>
+      <div class="area">Ho'oponopono Harmonia</div>
+      <p style="color:var(--text-dim);font-size:.93rem;margin-top:12px">
+        Três práticas completas, em três áreas diferentes da vida. As mesmas dos programas pagos.
+      </p>
+    </div>
+
+    <div class="sec" style="margin-top:20px">
+      <div class="lbl">&#9733; Antes de começar</div>
+      <p style="font-size:.95rem;color:var(--text-dim)">Faça uma por dia, se puder. Não é regra, é só o tempo que cada limpeza costuma pedir para assentar. Se quiser fazer as três hoje, pode.</p>
+      <p style="font-size:.95rem;color:var(--text-dim);margin-top:10px">Você não precisa reviver nada doloroso para a prática valer. Se alguma memória doer mais do que você quer sentir hoje, pare e volte outro dia. Parar também é cuidado.</p>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 6px">
+      <span style="color:var(--text-dim);font-size:.9rem">Progresso</span>
+      <span style="color:var(--gold)">${pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+
+    <div class="dialist">
+      ${dias.map(d => `
+        <button class="diaitem ${estado.progresso3.has(d.id)?'done':''}" data-id="${d.id}">
+          <span class="mark">&#10003;</span>
+          <span class="nm">Dia ${d.ordem} &middot; ${esc(d.titulo)}</span>
+          <span class="seta">&#8250;</span>
+        </button>`).join('')}
+    </div>
+
+    ${completou && !tem('21dias') && !tem('365') ? `
+      <div class="sec" style="margin-top:26px">
+        <div class="lbl">&#10047; Depois daqui</div>
+        <p style="font-size:.95rem;color:var(--text-dim)">Você fez as três. Se quiser continuar, há dois caminhos, e eles não competem entre si.</p>
+        <p style="font-size:.95rem;color:var(--text-dim);margin-top:10px"><b style="color:var(--text)">Dinheiro em Harmonia.</b> Três semanas sobre a sua relação com o dinheiro, com seis limpezas extras. Pagamento único.</p>
+        <button class="btn" style="margin-top:12px" id="quero21">Conhecer o Dinheiro em Harmonia</button>
+        <p style="font-size:.95rem;color:var(--text-dim);margin-top:18px"><b style="color:var(--text)">365 Limpezas.</b> Uma limpeza por dia, o ano inteiro, em 13 áreas da vida.</p>
+        <button class="btn-ghost" style="margin-top:12px" id="quero365">Conhecer o 365</button>
+      </div>` : ''}
+
+    <div class="disclaimer">Prática de autoconhecimento e desenvolvimento pessoal. Não substitui acompanhamento médico ou psicológico.</div>
+  `;
+
+  document.querySelectorAll('.diaitem').forEach(b => b.onclick = () => verPratica3(b.dataset.id));
+  const v = el('#volta'); if (v) v.onclick = () => { estado.forcarLista = true; verJornadas(); };
+  const q21 = el('#quero21'); if (q21) q21.onclick = () => window.open(CHECKOUT_21,'_blank');
+  const q365 = el('#quero365'); if (q365) q365.onclick = () => window.open(CHECKOUT_365,'_blank');
+}
+
+/* ---------- tela: uma prática do gratuito ---------- */
+function verPratica3(id){
+  const p = estado.praticas3.find(x => x.id === id);
+  if (!p) return verPrograma3();
+  mostrarNav(true);
+  const feito = estado.progresso3.has(p.id);
+
+  conteudo.innerHTML = `
+    <div class="topbar">
+      <button class="iconbtn" id="volta">&#8592;</button>
+      <div class="ttl">Dia ${p.ordem} de 3</div>
+      <span style="width:40px"></span>
+    </div>
+
+    <div class="diahero">
+      <span class="chip">&#128197; Dia ${p.ordem}</span>
+      <h2>${esc(p.titulo)}</h2>
+      <div class="area">${esc(p.area)}</div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#9733; A memória</div>
+      ${paragrafos(p.memoria)}
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10047; A prática</div>
+      <div class="pratica">
+        ${paragrafos(p.pratica)}
+        <div class="frases">Sinto muito.<br>Me perdoe.<br>Eu te amo.<br>Sou grato(a).</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">&#10022; O novo</div>
+      <div class="novo">${esc(p.novo)}</div>
+    </div>
+
+    <button class="${feito ? 'btn-ghost' : 'btn'}" id="marcar">
+      ${feito ? '&#10003; Concluído, tocar para desmarcar' : '&#10003; Marcar como concluído'}
+    </button>
+
+    <div class="disclaimer">Prática de autoconhecimento e desenvolvimento pessoal. Não substitui acompanhamento médico ou psicológico.</div>
+  `;
+
+  el('#volta').onclick = verPrograma3;
+  el('#marcar').onclick = async () => {
+    const b = el('#marcar'); b.disabled = true;
+    if (estado.progresso3.has(p.id)){
+      await sb.from('progresso_3').delete().eq('pratica_id', p.id).eq('user_id', estado.userId);
+      estado.progresso3.delete(p.id);
+    } else {
+      await sb.from('progresso_3').insert({ user_id: estado.userId, pratica_id: p.id });
+      estado.progresso3.add(p.id);
+    }
+    verPrograma3();
+  };
+}
+
 /* ---------- tela: perfil ---------- */
 function verPerfil(){
   mostrarNav(true);
   const lista = [];
+  if (tem('3dias')) lista.push('3 Dias de Limpeza');
   if (tem('21dias')){
     const ate = dataBR(estado.acessos['21dias'].expira_em);
-    lista.push('21 Dias de Prosperidade' + (ate ? ' (acesso até ' + ate + ')' : ''));
+    lista.push('Dinheiro em Harmonia' + (ate ? ' (acesso até ' + ate + ')' : ''));
   }
   if (tem('365')) lista.push('365 Limpezas (assinatura ativa)');
 
